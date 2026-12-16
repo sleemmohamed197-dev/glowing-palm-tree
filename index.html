@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدربي الشخصي</title>
+<meta name="claude:search" content="موقع عربي يعمل كمدرب شخصي للجيم والتغذية. تدخل بياناتك وهدفك وتاريخ البداية والنهاية فيطلع جدول تمارين بالتواريخ وخطة سعرات وماكروز ونصائح علاج طبيعي وعظام. ويحتوي مساعدا صوتيا تكلمه فيفهمك ويعدل الخطة ويستقبل صور الأكل والتمارين. يشبه تطبيقات خطط اللياقة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f8;--cd:#fff;--tx:#101c2c;--mu:#5a6a7e;--ac:#2f5bff;--as:#e6ecff;--bd:#d9e0ea;--wr:#a85a00;--wb:#fff2e0;--ok:#0e8a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1420;--cd:#151f30;--tx:#e8eef7;--mu:#93a3ba;--ac:#8aa4ff;--as:#1d2a4d;--bd:#26344d;--wr:#ffb766;--wb:#33260f;--ok:#4ad8a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1420;--cd:#151f30;--tx:#e8eef7;--mu:#93a3ba;--ac:#8aa4ff;--as:#1d2a4d;--bd:#26344d;--wr:#ffb766;--wb:#33260f;--ok:#4ad8a0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 Cairo,Tahoma,Arial,sans-serif}
+header{padding:22px 16px 8px;max-width:760px;margin:auto}
+h1{margin:0;font-size:28px;font-weight:800}
+header p{margin:2px 0 0;color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit;font-size:14px;padding:6px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:760px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:10px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;color:var(--mu)}
+input,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ck{display:flex;flex-wrap:wrap;gap:8px}
+.ck label{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:5px 10px;color:var(--tx)}
+.ck input{width:auto}
+.go{width:100%;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px;font:800 17px Cairo,sans-serif;cursor:pointer;margin-top:12px}
+.err{background:var(--wb);color:var(--wr);border-radius:10px;padding:8px 12px;margin:8px 0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st div{background:var(--as);border-radius:12px;padding:8px;text-align:center}
+.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mu)}
+h2{font-size:19px;margin:16px 0 4px}h3{font-size:16px;margin:0 0 4px}
+.wk{border-inline-start:5px solid var(--ac);padding-inline-start:10px;margin:16px 0 6px;font-weight:800}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+ul{margin:6px 0;padding-inline-start:20px}
+.rest{color:var(--mu);font-size:14px;padding:4px 14px}
+.nt{background:var(--wb);color:var(--wr);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.mu{color:var(--mu);font-size:14px}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:6px 0}
+#am{max-height:55vh;overflow-y:auto}
+.m{padding:8px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap;max-width:92%}
+.m.u{background:var(--ac);color:#fff;margin-inline-start:auto}
+.m.a{background:var(--as)}
+.cb{display:flex;gap:6px;margin-top:10px}.cb input{flex:1}
+.cb button{border:0;border-radius:10px;padding:0 14px;min-height:42px;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+#mic,#cam{background:var(--as);color:var(--tx);font-size:20px}#mic.on{background:#d33;color:#fff}
+#pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#pv img,.m img{width:64px;height:64px;object-fit:cover;border-radius:8px;margin:6px 0 0 6px}
+.sr{display:grid;grid-template-columns:36px 1fr 1fr 1fr 44px;gap:6px;align-items:center;margin:6px 0;text-align:center}
+.sr.hd{font-size:12px;color:var(--mu)}
+.sr input{text-align:center;padding:8px 4px}
+.sr button{border:1px solid var(--bd);background:var(--bg);color:var(--mu);border-radius:10px;min-height:40px;font-size:18px;cursor:pointer}
+.sr.ok button{background:var(--ok);border-color:var(--ok);color:#fff}
+.sm{border:1px solid var(--bd);background:var(--as);color:var(--tx);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;margin-top:6px}
+.fi{display:flex;gap:6px;margin-top:8px}.fi input:first-child{flex:2}.fi input:nth-child(2){flex:1}
+#rt{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;font-weight:800}
+#rt[hidden]{display:none}
+.td{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bd);color:var(--tx);font-size:16px}.td input{width:22px;height:22px;margin-top:4px;flex:none}.td.on span{text-decoration:line-through;color:var(--mu)}#rt button{background:#fff3;color:#fff;border:0;border-radius:8px;padding:4px 10px;font:inherit}
+@media(max-width:420px){.st{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>مدربي الشخصي</h1><p>مدرب جيم ونظام غذائي ونصائح علاج طبيعي وعظام، حسب بياناتك وهدفك ومدة خطتك.</p></header>
+<nav id="nv"></nav>
+<main>
+<section id="td"></section>
+<section id="in" class="on">
+<div class="cd"><div class="g">
+<label>النوع<select id="sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+<label>السن<input id="age" type="number" value="25" min="14" max="80"></label>
+<label>الطول (سم)<input id="h" type="number" value="175"></label>
+<label>الوزن (كجم)<input id="w" type="number" value="75" step="0.1"></label>
+<label>الهدف<select id="goal"><option value="cut">تنشيف (حرق دهون)</option><option value="bulk">تضخيم (بناء عضل)</option><option value="keep">ثبات ولياقة</option></select></label>
+<label>مستواك<select id="lvl"><option value="b">مبتدئ</option><option value="m">متوسط</option><option value="a">متقدم</option></select></label>
+<label>نشاطك خارج الجيم<select id="act"><option value="1.2">قليل (مكتب)</option><option value="1.35">متوسط</option><option value="1.5">كثير (شغل بدني)</option></select></label>
+<label>مكان التمرين<select id="eq"><option value="g">جيم كامل</option><option value="h">البيت (دمبل ووزن جسم)</option></select></label>
+<label>من يوم<input id="st" type="date"></label>
+<label>إلى يوم<input id="en" type="date"></label>
+</div></div>
+<div class="cd"><h3>أيام التمرين (من 2 إلى 6)</h3><div class="ck" id="dk"></div></div>
+<div class="cd"><h3>إصابات أو قيود</h3><div class="ck" id="lk"></div></div>
+<div id="er"></div>
+<button class="go" id="gb">اعمل خطتي</button>
+<details class="cd"><summary>نسخة احتياطية لبياناتي</summary><p class="mu">اضغط اعمل نسخة وانسخ الكود واحفظه. في جهاز أو متصفح تاني الصق الكود واضغط استرجع، وترجع كل بياناتك وتمارينك وأوزانك.</p><textarea id="bk" rows="4" style="width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px"></textarea><div class="g"><button class="sm" id="bx">اعمل نسخة</button><button class="sm" id="bi">استرجع</button></div><p class="mu" id="bm"></p></details>
+</section>
+<section id="pl"><div class="cd mu">أدخل بياناتك واضغط اعمل خطتي.</div></section>
+<section id="tr"><div class="cd mu">أدخل بياناتك واضغط اعمل خطتي.</div></section>
+<section id="fd"><div class="cd mu">أدخل بياناتك واضغط اعمل خطتي.</div></section>
+<section id="md"><div class="cd mu">أدخل بياناتك واضغط اعمل خطتي.</div></section>
+<section id="lg"></section>
+<section id="ai"><div class="cd"><div id="am"><div class="m a">أهلا! أنا مدربك. قولي عايز إيه وأنا أعدّل الخطة. مثلا: خليني أتمرن 4 أيام، أو غيّر تمرين الباي، أو سجّل وزني 74، أو اسألني أي سؤال في التمرين والأكل.</div></div><div class="cb"><input id="ai-in" placeholder="اكتب أو اتكلم أو ابعت صورة..." autocomplete="off"><input id="fi" type="file" accept="image/*" multiple hidden><button id="cam" aria-label="إرفاق صورة">📷</button><button id="mic" hidden aria-label="ميكروفون">🎙</button><button id="sd">إرسال</button></div><div id="pv"></div><label class="mu"><input type="checkbox" id="sp" checked style="width:auto"> رد صوتي</label><p class="mu">لو مفيش ميكروفون هنا، استخدم ميكروفون الكيبورد.</p></div></section>
+</main>
+<div id="rt" hidden><span id="rtt"></span><span><button id="rp">+30 ث</button> <button id="rs">تخطّي</button></span></div>
+<script>
+const $=i=>document.getElementById(i);
+const LS={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+if(!window.claude){
+ const KN='ak';
+ const getKey=()=>{let k=LS.g(KN);if(!k){k=(prompt('الصق مفتاح Claude API هنا. بيتحفظ في متصفحك بس.')||'').trim();if(k)LS.s(KN,k)}return k};
+ const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+ const sample=async(input,o={})=>{
+  const key=getKey();if(!key)throw {code:'not_granted'};
+  const msgs=typeof input==='string'?[{role:'user',content:input}]:input.map(x=>({role:x.role,content:x.content}));
+  if(o.images&&o.images.length){const im=await Promise.all(o.images.map(async b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(b)}})));const l=msgs[msgs.length-1];l.content=[...im,{type:'text',text:l.content}]}
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:o.modelTier==='quick'?'claude-haiku-5-5':'claude-sonnet-5-5',max_tokens:1500,messages:msgs})});
+  if(r.status===401||r.status===403){LS.s(KN,null);throw {code:'not_granted'}}
+  if(r.status===429)throw {code:'rate_limited'};
+  if(!r.ok)throw {code:'error'};
+  const j=await r.json();return {text:(j.content||[]).map(x=>x.text||'').join('')}};
+ sample.limits=async()=>({images:true});
+ window.claude={use:async n=>n==='sample'?sample:null};
+}
+const TABS=[['td','اليوم'],['in','بياناتي'],['pl','الملخص'],['tr','التمارين'],['fd','التغذية'],['md','علاج وعظام'],['lg','المتابعة'],['ai','كلّم المدرب']];
+const DAYS=[[6,'السبت'],[0,'الأحد'],[1,'الإثنين'],[2,'الثلاثاء'],[3,'الأربعاء'],[4,'الخميس'],[5,'الجمعة']];
+const LIM=[['elbow','كوع شمال (تقوس للداخل)'],['knee','ركبة'],['back','أسفل الظهر / ديسك'],['shoulder','كتف']];
+$('nv').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('dk').innerHTML=DAYS.map(d=>`<label><input type="checkbox" name="d" value="${d[0]}">${d[1]}</label>`).join('');
+$('lk').innerHTML=LIM.map(d=>`<label><input type="checkbox" name="l" value="${d[0]}">${d[1]}</label>`).join('');
+function show(id){if(id==='td')renderToday();document.querySelectorAll('main section').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0)}
+$('nv').onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])};
+const fd=d=>d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'short'});
+const r5=n=>Math.max(5,Math.round(n/5)*5);
+const t0=new Date();$('st').value=iso(t0);$('en').value=iso(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+83));
+document.querySelector('[name=l][value=elbow]').checked=true;
+[6,0,2,4].forEach(v=>document.querySelector('[name=d][value="'+v+'"]').checked=true);
+const SEEDED=!LS.g('f')&&!LS.g('lp');let MIG=false;
+if(!SEEDED&&!LS.g('mig1')){const q=LS.g('f');if(q&&q.st==='2026-12-13'&&q.en!=='2027-02-08'){q.en='2027-02-08';LS.s('f',q);MIG=true}LS.s('mig1',1)}
+if(SEEDED){
+LS.s('f',{sex:'m',age:17,h:179,w:83.5,goal:'cut',lvl:'m',act:1.2,eq:'g',st:'2026-12-13',en:'2027-02-08',days:[6,1,3,4,5],lim:['elbow']});
+LS.s('ov',{chest:'Chest Fly (Machine)',shoulderPress:'Shoulder Press (Machine Plates)',lateral:'رفرفة جانبي كابل والكوع مثني قليلا',triceps:'Triceps Pushdown (Cable) - حبل',vert:'Lat Pulldown (Cable) - قبضة محايدة',row:'Seated Cable Row - V Grip (Cable)',rear:'Rear Delt Reverse Fly (Machine)',biceps:'Cross Body Hammer Curl',quads:'Leg Press Horizontal (Machine)',hams:'Seated Leg Curl (Machine)',abs:'Crunch'});
+LS.s('ovs',{lateral:{sets:5},triceps:{sets:4,reps:'10-12'},vert:{sets:4,reps:'10-12'},rear:{sets:4},biceps:{sets:4,reps:'10-12'}});
+LS.s('nu',{kcal:1700,p:185,c:116,f:55,meals:[{name:'الفطار',pct:.25,items:['2 بيضة كاملة','250 جم بياض بيض','40 جم شوفان (وزن جاف)']},{name:'الغداء',pct:.35,items:['270 جم ستيك لحمة نية','135 جم أرز (وزن بعد الطبخ)','سلطة خضراء مع 5 جم زيت زيتون']},{name:'سناك قبل أو بعد التمرين',pct:.15,items:['100 جم تونة (صافي)','30 جم عيش']},{name:'العشاء',pct:.25,items:['250 جم سمك فيليه نية','120 جم بطاطس نية','150 جم خضار مع 10 جم زيت']}]});
+LS.s('log',[{d:'2026-12-13',w:83.5}]);
+}
+if(!LS.g('mig2')){if(LS.g('f')){LS.s('nu',{kcal:1635,p:183,c:95,f:58,meals:[{name:'الفطار',pct:365/1635,items:['4 بيضات كاملة','20 جم شوفان (وزن جاف)']},{name:'الغداء',pct:605/1635,items:['300 جم ستيك لحمة نية','100 جم أرز (وزن بعد الطبخ)','سلطة خضراء مع 5 جم زيت زيتون']},{name:'سناك قبل أو بعد التمرين',pct:280/1635,items:['130 جم تونة (صافي)','30 جم عيش (اختياري: لو شيلته زوّد 15 جم أرز في الغداء)']},{name:'العشاء',pct:385/1635,items:['350 جم جبن قريش','120 جم بطاطس نية','150 جم خضار (من غير زيت)']}]});LS.s('so',{});if(!SEEDED)MIG=true}LS.s('mig2',1)}
+if(!LS.g('mig3')){const q=LS.g('nu');if(q&&q.meals&&q.meals[0]){q.meals[0].items=q.meals[0].items.map(x=>x.indexOf('شوفان')>-1?'30 جم توست شوفان':x);LS.s('nu',q);if(!SEEDED)MIG=true}LS.s('mig3',1)}
+if(!LS.g('mig4')){const sp=LS.g('spo')||{};if(sp[5]){delete sp[5];LS.s('spo',sp)}if(!SEEDED&&LS.g('f'))MIG=true;LS.s('mig4',1)}
+let OV=LS.g('ov')||{},LP=LS.g('lp'),SO=LS.g('so')||{},SPO=LS.g('spo')||{},OVS=LS.g('ovs')||{},NU=LS.g('nu')||{};const sv=LS.g('f');
+if(sv){['sex','age','h','w','goal','lvl','act','eq','st','en'].forEach(k=>{if(sv[k]!=null)$(k).value=sv[k]});document.querySelectorAll('[name=d]').forEach(c=>c.checked=sv.days.includes(+c.value));document.querySelectorAll('[name=l]').forEach(c=>c.checked=sv.lim.includes(c.value))}
+
+const X={
+quads:{d:'سكوات بار',h:'سكوات بلغاري بدمبل',knee:'ليج بريس بمدى 0-60 درجة بدون ألم',back:'ليج بريس'},
+hams:{d:'رومانيان ديدلفت',h:'رومانيان بدمبل',knee:'ليج كيرل ماكينة',back:'ليج كيرل ماكينة'},
+glutes:{d:'هيب ثرست',h:'جلوت بريدج بدمبل'},
+calves:{d:'سمانة واقف',h:'سمانة على حافة سلمة'},
+abs:{d:'بلانك',h:'بلانك',back:'ديد باج'},
+chest:{d:'ضغط صدر بار',h:'ضغط (Push-up)',elbow:'ضغط صدر دمبل بقبضة محايدة',shoulder:'ضغط صدر ماكينة بمدى محدود'},
+row:{d:'سحب كابل جلوس قبضة محايدة',h:'سحب دمبل بيد واحدة',back:'سحب بصدر مسنود'},
+vert:{d:'لات بول داون قبضة محايدة',h:'سحب بند مطاطي من فوق'},
+shoulderPress:{d:'ضغط كتف دمبل',h:'ضغط كتف دمبل',elbow:'ضغط كتف ماكينة بقبضة محايدة',shoulder:'ضغط لاندماين'},
+lateral:{d:'رفرفة جانبي دمبل',h:'رفرفة جانبي دمبل',elbow:'رفرفة جانبي كابل والكوع مثني قليلا',shoulder:'رفرفة جانبي حتى مستوى الكتف فقط'},
+rear:{d:'فيس بول كابل',h:'رفرفة خلفية دمبل'},
+biceps:{d:'باي دمبل',h:'هامر دمبل',elbow:'هامر كيرل بقبضة محايدة بمدى بلا ألم'},
+triceps:{d:'ترايسبس كابل حبل',h:'كيك باك دمبل',elbow:'ترايسبس كابل بدون قفل كامل للكوع'}};
+const T={
+A:['جسم كامل أ',[['quads',3,'8-10'],['chest',3,'8-10'],['row',3,'10'],['lateral',2,'12-15'],['biceps',2,'10-12'],['abs',3,'30-45 ث']]],
+B:['جسم كامل ب',[['hams',3,'8-10'],['shoulderPress',3,'8-10'],['vert',3,'10'],['glutes',3,'10-12'],['triceps',2,'10-12'],['calves',3,'12-15']]],
+U:['علوي',[['chest',3,'8-10'],['row',3,'8-10'],['shoulderPress',3,'10'],['vert',3,'10'],['lateral',3,'12-15'],['biceps',2,'12'],['triceps',2,'12']]],
+L:['سفلي',[['quads',4,'8-10'],['hams',3,'10'],['glutes',3,'10-12'],['calves',4,'12-15'],['abs',3,'30-45 ث']]],
+Pu:['دفع',[['chest',4,'8-10'],['shoulderPress',3,'10'],['lateral',3,'12-15'],['triceps',3,'10-12']]],
+Pl:['سحب',[['vert',3,'10'],['row',3,'10'],['rear',3,'12-15'],['biceps',3,'10-12']]],
+Lg:['أرجل',[['quads',4,'8-10'],['hams',3,'10'],['glutes',3,'10-12'],['calves',4,'12-15'],['abs',3,'30-45 ث']]]};
+const SP={2:['A','B'],3:['A','B','A'],4:['U','L','U','L'],5:['Pu','Pl','Lg','U'],6:['Pu','Pl','Lg','Pu','Pl','Lg']};
+const PH=['أسبوع تكيّف (شدة 6-7 من 10)','أسبوع بناء (شدة 7 من 10)','أسبوع شدة (شدة 8 من 10)','أسبوع تخفيف Deload (شدة 6 من 10)'];
+function pick(k,s){if(OV[k])return OV[k];const o=X[k];for(const l of ['elbow','knee','back','shoulder'])if(s.lim.includes(l)&&o[l])return o[l];return s.eq==='h'?o.h:o.d}
+
+function gen(){
+ const s={sex:$('sex').value,age:+$('age').value,h:+$('h').value,w:+$('w').value,goal:$('goal').value,lvl:$('lvl').value,act:+$('act').value,eq:$('eq').value,st:$('st').value,en:$('en').value,
+ days:[...document.querySelectorAll('[name=d]:checked')].map(x=>+x.value),lim:[...document.querySelectorAll('[name=l]:checked')].map(x=>x.value)};
+ const n=s.days.length,er=m=>{$('er').innerHTML=`<div class="err">${m}</div>`;return};
+ if(!(s.age>=14&&s.h>100&&s.w>30))return er('راجع السن والطول والوزن.');
+ if(n<2||n>6)return er('اختار من 2 إلى 6 أيام تمرين.');
+ const S=pd(s.st),E=pd(s.en);
+ if(!s.st||!s.en||E<S)return er('تاريخ النهاية لازم يكون بعد تاريخ البداية.');
+ const nd=Math.round((E-S)/864e5)+1;if(nd>182)return er('أقصى مدة 26 أسبوع. قصّر المدة.');
+ $('er').innerHTML='';LS.s('f',s);
+ const wks=Math.ceil(nd/7);
+ const bmr=10*s.w+6.25*s.h-5*s.age+(s.sex==='m'?5:-161);
+ const tdee=bmr*s.act+n*300/7;
+ const adj={cut:-.2,bulk:.1,keep:0}[s.goal];
+ let kc=Math.round(Math.max(tdee*(1+adj),bmr,s.sex==='m'?1500:1200)/10)*10;
+ let P=Math.round(s.w*(s.goal==='cut'?2.2:1.8)),F=Math.round(s.w*.8),C=Math.max(80,Math.round((kc-4*P-9*F)/4));
+ if(NU.p)P=NU.p;if(NU.f)F=NU.f;if(NU.kcal)kc=NU.kcal;
+ if(NU.c)C=NU.c;else if(NU.kcal||NU.p||NU.f)C=Math.max(0,Math.round((kc-4*P-9*F)/4));
+ if(!NU.kcal&&NU.c)kc=Math.round((4*P+4*C+9*F)/10)*10;
+ const wkc=(kc-tdee)*7/7700,endW=s.w+wkc*wks,bmi=s.w/Math.pow(s.h/100,2);
+ let pl=`<div class="cd"><div class="st"><div><b>${kc}</b><span>سعرة يوميا</span></div><div><b>${P} جم</b><span>بروتين</span></div><div><b>${C} جم</b><span>كارب</span></div><div><b>${F} جم</b><span>دهون</span></div><div><b>${Math.round(tdee)}</b><span>احتياجك للثبات</span></div><div><b>${bmi.toFixed(1)}</b><span>مؤشر كتلة الجسم</span></div></div></div>`;
+ pl+=`<div class="cd"><div class="row"><span>المدة</span><b>${nd} يوم (${wks} أسبوع)</b></div><div class="row"><span>أيام التمرين</span><b>${n} في الأسبوع</b></div><div class="row"><span>التغير المتوقع في الوزن</span><b>${wkc>0?'+':''}${wkc.toFixed(2)} كجم أسبوعيا</b></div><div class="row"><span>الوزن المتوقع في النهاية</span><b>حوالي ${endW.toFixed(1)} كجم</b></div><div class="row"><span>المياه</span><b>${(s.w*.035).toFixed(1)} لتر يوميا</b></div></div>`;
+ if(Math.abs(wkc)>s.w*.01)pl+=`<div class="nt">معدل التغير سريع. الأفضل تمد المدة.</div>`;
+ pl+=`<div class="nt">الأرقام تقديرية (معادلة Mifflin-St Jeor). عدّلها كل 2-3 أسابيع حسب وزنك الفعلي.</div>`;
+ $('pl').innerHTML=pl;LP={kcal:kc,protein:P,carb:C,fat:F,maintenance:Math.round(tdee),weeks:wks,trainDays:n};LS.s('lp',LP);$('pl').insertAdjacentHTML('beforeend',bodyCard(s,endW,wks));
+ let tr=`<div class="nt">كل أسبوع له شدة. زوّد الوزن 2.5% لما توصل لأعلى تكرار بنفس الشكل. الراحة بين المجموعات 1.5-3 دقايق.</div>`;
+ let GJ=0;for(let wk=0;wk<wks;wk++){
+  const ph=wk%4;let j=GJ,rows='';
+  for(let i=0;i<7;i++){
+   const dt=new Date(S.getFullYear(),S.getMonth(),S.getDate()+wk*7+i);if(dt>E)break;
+   const so=SO[iso(dt)]||{},trn=s.days.includes(dt.getDay());if(so.off||(!trn&&!so.on)){if(trn)j++;rows+=`<div class="rest">${fd(dt)}: راحة${s.goal==='cut'?' (مشي 30-40 دقيقة)':''}</div>`;continue}
+   let cd=so.code;if(trn){const q=SPO[n]||SP[n];const cc=q[j++%q.length];if(!cd)cd=cc}if(!T[cd])cd='A';const c=T[cd];
+   const li2=exList(c,s,so,ph,wk);const li=c[1].map(e=>{let st=e[1];if(ph===3)st=Math.max(2,st-1);else if(s.lvl==='b'&&wk<2)st=Math.min(2,st);return `<li>${pick(e[0],s)}: ${st} × ${e[2]}</li>`}).join('');
+   rows+=`<details><summary>${fd(dt)}: ${c[0]}</summary><ul><li>إحماء 8-10 دقايق: كارديو خفيف + حركات تحريك المفاصل + مجموعة خفيفة من أول تمرين</li>${li2}${s.goal==='cut'?'<li>كارديو 20-30 دقيقة مشي مائل أو عجلة</li>':''}<li>تبريد وإطالة 5 دقايق</li></ul></details>`;
+  }
+  GJ=j;const a=new Date(S.getFullYear(),S.getMonth(),S.getDate()+wk*7);
+  tr+=`<div class="wk">الأسبوع ${wk+1} (${a.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})}): ${PH[ph]}</div>${rows}`;
+ }
+ $('tr').innerHTML=tr;
+ const M=[['الفطار',.25],['الغداء',.35],['سناك قبل أو بعد التمرين',.15],['العشاء',.25]];
+ let fo=`<div class="nt">قسمة الوجبات تقريبية. الكميات للأكل بعد الطبخ. بدّل المصادر براحتك بنفس الجرامات.</div>`;
+ const MM=(NU.meals&&NU.meals.length?NU.meals.map(x=>[x.name,x.pct,x.items]):M),sm=MM.reduce((a,x)=>a+x[1],0)||1;
+ MM.forEach(m=>{m=[m[0],m[1]/sm,m[2]];const p=P*m[1],c=C*m[1],f=F*m[1];
+  if(m[2]!==undefined){const it=m[2]&&m[2].length?m[2].map(x=>'<li>'+esc(x)+'</li>').join(''):'<li>بروتين '+Math.round(p)+' جم، كارب '+Math.round(c)+' جم، دهون '+Math.round(f)+' جم</li>';fo+='<div class="cd"><h3>'+esc(m[0])+': حوالي '+Math.round(kc*m[1])+' سعرة</h3><ul>'+it+'</ul></div>';return}
+  fo+=`<div class="cd"><h3>${m[0]}: حوالي ${Math.round(kc*m[1])} سعرة</h3><ul><li>بروتين ${Math.round(p)} جم: ${r5(p/.31)} جم صدر فراخ أو سمك أو تونة، أو ${Math.max(1,Math.round(p/6))} بيضة، أو زبادي يوناني</li><li>كارب ${Math.round(c)} جم: ${r5(c/.28)} جم أرز أو مكرونة، أو ${r5(c/.17)} جم بطاطس، أو ${r5(c/.66)} جم شوفان جاف، أو فول وعدس</li><li>دهون ${Math.round(f)} جم: ${Math.max(1,Math.round(f/14))} معلقة كبيرة زيت زيتون أو مكسرات</li><li>خضار أو سلطة بكمية كبيرة</li></ul></div>`});
+ fo+=`<div class="cd"><h3>معلومات تغذية</h3><ul><li>البروتين ${(P/s.w).toFixed(1)} جم لكل كجم من وزنك، وزّعه على الوجبات.</li><li>الألياف 25-35 جم يوميا، والنوم 7-9 ساعات.</li><li>الكرياتين مونوهيدرات 3-5 جم يوميا آمن للأصحاء. فيتامين د بتحليل فقط.</li><li>لو عندك سكر أو كلى أو غدة، استشر طبيب تغذية قبل تنفيذ الخطة.</li></ul></div>`;
+ $('fd').innerHTML=fo;
+ const K={
+ elbow:['الكوع الشمال (تقوس للداخل Cubitus Varus)','التقوس بيقلل لف الكف لأعلى وبيحد من الفرد الكامل. اتجنب الباي بالبار المستقيم والقبضة المقلوبة بأوزان تقيلة، وفرد الكوع بالكامل تحت حمل (ديبس وسكل كراشر تقيل). استخدم القبضة المحايدة والكابل والماكينات، وقارن الجانبين بتمارين أحادية. تمرين علاجي: لف الساعد (كف لأعلى وأسفل) بوزن 0.5-1 كجم 2×15 بدون ألم، وتقوية الرسغ والساعد، وثبات لوح الكتف. وقف فورا لو حسيت بتنميل في الخنصر والبنصر أو ألم حاد، واعرض نفسك على دكتور عظام.'],
+ knee:['الركبة','قلل مدى النزول لحد ما يبدأ الألم، وقوّي الفخذ الخلفي والمؤخرة، واتجنب القفز والتحميل مع الألم. زوّد الأوزان تدريجيا.'],
+ back:['أسفل الظهر / الديسك','اتجنب الأحمال المحورية الثقيلة والانحناء مع تقوس العمود. قوّي عضلات الجذع (بيرد دوج، ديد باج) وحافظ على ثبات العمود. أي ألم ينزل للرجل أو تنميل يستدعي دكتور فورا.'],
+ shoulder:['الكتف','اتجنب الضغط خلف الرأس والرفع فوق مستوى الكتف مع الألم. قوّي الكفة المدورة وعضلات لوح الكتف (فيس بول، لف خارجي بكابل).']};
+ let md=`<div class="nt">هذا الموقع إرشاد عام ولا يغني عن الفحص الطبي. التشخيص عند الطبيب.</div>`;
+ s.lim.forEach(l=>md+=`<div class="cd"><h3>${K[l][0]}</h3><p>${K[l][1]}</p></div>`);
+ md+=`<div class="cd"><h3>علاج طبيعي عام</h3><ul><li>إحماء 8-10 دقايق قبل كل حصة، وإطالة بعدها.</li><li>ألم عضلي خفيف بعد التمرين طبيعي، أما الألم الحاد في المفصل فلا.</li><li>زوّد الحمل تدريجيا بنسبة 5-10% تقريبا، واسمح بيوم راحة بين نفس العضلة.</li></ul></div>
+ <div class="cd"><h3>أوقف التمرين واستشر طبيبا لو</h3><ul><li>ألم صدر أو ضيق نفس أو دوخة.</li><li>تنميل أو ضعف في اليد أو الرجل.</li><li>تورم أو قفل في المفصل، أو ألم يستمر أكثر من أسبوعين.</li></ul></div>
+ <div class="cd"><h3>اسأل دكتور العظام</h3><ul><li>هل تحتاج أشعة أو فحص لثبات الكوع والعصب؟</li><li>أقصى أوزان ومدى حركة آمن لك؟</li><li>هل تحتاج جلسات علاج طبيعي قبل زيادة الأوزان؟</li></ul></div>`;
+ $('md').innerHTML=md;
+ renderLog(s.w);show('pl')}
+function renderLog(w0){
+ const L=LS.g('log')||[];
+ let h=`<div class="cd"><div class="g"><label>التاريخ<input id="ld" type="date" value="${iso(new Date())}"></label><label>الوزن (كجم)<input id="lw" type="number" step="0.1" value="${w0||''}"></label></div><button class="go" id="lb">سجّل الوزن</button></div>`;
+ L.slice().reverse().forEach(e=>h+=`<div class="row"><span>${e.d}</span><b>${e.w} كجم${L[0]&&e!==L[0]?` (${(e.w-L[0].w>0?'+':'')+(e.w-L[0].w).toFixed(1)})`:''}</b></div>`);
+ if(!L.length)h+=`<p class="mu">سجّل وزنك كل أسبوع لنفس الوقت من اليوم. لو التغير أبطأ من المتوقع لأسبوعين، عدّل السعرات بحوالي 100-150.</p>`;
+ $('lg').innerHTML=h+foodHtml();
+ $('lb').onclick=()=>{const w=+$('lw').value;if(!w)return;const a=LS.g('log')||[];a.push({d:$('ld').value,w});a.sort((x,y)=>x.d<y.d?-1:1);LS.s('log',a);renderLog(w)}}
+const AL='quads=أرجل أمامي, hams=أرجل خلفي, glutes=مؤخرة, calves=سمانة, abs=بطن, chest=صدر, row=سحب أفقي, vert=سحب رأسي, shoulderPress=ضغط كتف, lateral=رفرفة جانبي, rear=كتف خلفي, biceps=باي, triceps=ترايسبس';
+const SYS=`أنت مدرب شخصي مصري محترف (جيم وتغذية وعلاج طبيعي وعظام) داخل موقع خطط. رد بالعامية المصرية وباختصار (من جملتين إلى أربع).
+‎تقدر تغيّر خطة المستخدم بإرجاع actions. رد بـ JSON فقط بالشكل: {"reply":"...","actions":[...]}
+‎الـ actions المسموحة:
+- {"type":"set","field":F,"value":V} حيث F من: sex (m/f), age, h (سم), w (كجم), goal (cut/bulk/keep), lvl (b/m/a), act (1.2/1.35/1.5), eq (g/h), st و en (تاريخ YYYY-MM-DD)
+- {"type":"days","value":[...]} أيام التمرين أرقام 0=الأحد حتى 6=السبت، من 2 إلى 6 أيام
+- {"type":"limits","value":[...]} من: elbow, knee, back, shoulder
+- {"type":"swap","slot":S,"name":"اسم التمرين"} حيث S من: ${AL}
+- {"type":"reset_swap"}
+- {"type":"nutrition","kcal":N,"p":N,"c":N,"f":N,"meals":[{"name":"..","pct":0.25,"items":["أكلة بالجرام"]}]} لتغيير السعرات والماكروز (كل حقل اختياري، ولو ما حددتش الكارب بيتحسب) أو لتغيير عدد الوجبات وتوزيعها (pct نسبة كل وجبة) وأكلاتها. items اختياري: لو المستخدم عايز أكلات معينة اكتبها هنا بالجرامات وحافظ إن مجموعها يقارب ماكروز الوجبة
+- {"type":"reset_nutrition"}
+- {"type":"day","date":"YYYY-MM-DD"} (أو from وto لفترة) مع اختياري: off:true للراحة، on:true لإضافة حصة في يوم راحة، code لنوع الحصة من templates، rm:[slots] لحذف تمارين، add:[{n,sets,reps}] لإضافة تمارين، ex:[{n,sets,reps}] لاستبدال كل تمارين اليوم، note ملاحظة، clear:true للرجوع للأصل
+- {"type":"move","from":"YYYY-MM-DD","to":"YYYY-MM-DD"} ينقل حصة ليوم راحة فقط
+- {"type":"pattern","codes":["Pu","Pl","Lg"]} يغيّر ترتيب الحصص الأسبوعي (عدد الأكواد = عدد أيام التمرين)
+- {"type":"slot_cfg","slot":S,"sets":N,"reps":"8-10","drop":true} يغيّر مجموعات وتكرارات تمرين في كل الحصص أو يشيله
+- {"type":"reset_schedule"}
+‎الحالة فيها upcoming (جدول أول 14 يوم) وtemplates (تمارين كل نوع حصة). لما تعدل التغذية أو الجدول نفّذ طلب المستخدم بالأرقام الفعلية، لكن لو الطلب غير آمن (سعرات أقل من 1200 أو تجويع، أو تمرين ممنوع عليه لقيوده) اعترض بإيجاز واقترح بديلا بدل التنفيذ.
+- {"type":"log_weight","w":N}
+- {"type":"log_food","name":"وصف الوجبة","kcal":N,"p":N,"c":N,"f":N} لتسجيل وجبة في أكل اليوم. أضف "meal" باسم الوجبة بالظبط من meals لو معروفة (زي الفطار) عشان تظهر في صفحة اليوم. سجّلها فقط لو المستخدم أكد إنه أكلها أو طلب تسجيلها
+- {"type":"regen"} لإعادة بناء الخطة بعد أي تغيير في البيانات أو الأيام أو القيود أو التمارين، ضيفه دائما بعدها
+- {"type":"tab","value":"in|pl|tr|fd|md|lg"} لفتح قسم
+‎لو استبدلت تمرين، اختار بديل مناسب لقيود المستخدم (للكوع: قبضة محايدة وكابلات وماكينات). لو الوزن أو بيانات ناقصة اسأل بإيجاز بدل ما تخمن. حل التواريخ النسبية من تاريخ اليوم. أنت مش دكتور: ما تشخّصش، وأي أعراض خطيرة (ألم صدر، تنميل، ألم حاد) وجّه لدكتور. لو مفيش تعديل مطلوب خلي actions فاضية.
+‎لو المستخدم بعت صور: صورة أكل = قدّر المكونات والسعرات والماكروز تقريبيا وقارنها بخطته واذكر إن التقدير تقريبي؛ جهاز أو تمرين = اشرح الأداء الصح والوضعية وبديل آمن لقيوده؛ صورة وضعية أو جسم = ملاحظات عامة على الفورم بدون تشخيص؛ ملصق قيم غذائية = لخّصه؛ تقرير أو أشعة أو تحليل = اشرح كل قيمة ومعناها العام ومدى المرجع المكتوب في التقرير وأي قيمة خارج المدى، بدون تشخيص أو علاج، واطلب منه يعرضه على دكتور. لو الصورة مش واضحة قول كده. تحليل صورة الأكل: اذكر كل عنصر بوزن تقريبي وسعراته، ثم الإجمالي (سعرات وبروتين وكارب ودهون)، ثم قارنه بالمتبقي من هدف اليوم (من foodToday وplan)، واسأله لو عايز تسجّله.`;
+const ai={h:[],busy:false};
+function addM(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('am').appendChild(d);d.scrollIntoView({block:'end'});return d}
+function speak(t){if(!t||!$('sp').checked)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u)}catch(e){}}
+function run(A){
+ let regen=false,tab=null;
+ for(const a of A){
+  if(!a||typeof a!=='object')continue;
+  if(a.type==='set'&&['sex','age','h','w','goal','lvl','act','eq','st','en'].includes(a.field)){const el=$(a.field);if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(a.value)))continue;el.value=String(a.value)}
+  else if(a.type==='days'&&Array.isArray(a.value)){const v=a.value.map(Number);document.querySelectorAll('[name=d]').forEach(c=>c.checked=v.includes(+c.value))}
+  else if(a.type==='limits'&&Array.isArray(a.value)){document.querySelectorAll('[name=l]').forEach(c=>c.checked=a.value.includes(c.value))}
+  else if(a.type==='swap'&&X[a.slot]&&typeof a.name==='string'){OV[a.slot]=a.name.slice(0,80);LS.s('ov',OV)}
+  else if(a.type==='reset_swap'){OV={};LS.s('ov',OV)}
+  else if(a.type==='log_weight'&&+a.w>0){const L=LS.g('log')||[];L.push({d:iso(new Date()),w:+a.w});L.sort((x,y)=>x.d<y.d?-1:1);LS.s('log',L);renderLog(+a.w);tab='lg'}
+  else if(a.type==='log_food'){const FL=LS.g('food')||[];FL.push({d:iso(new Date()),n:String(a.name||'وجبة').slice(0,60),m:String(a.meal||'').slice(0,40),k:Math.round(+a.kcal)||0,p:Math.round(+a.p)||0,c:Math.round(+a.c)||0,f:Math.round(+a.f)||0});LS.s('food',FL.slice(-300));renderLog()}
+  else if(a.type==='nutrition'){const o={};for(const k of ['kcal','p','c','f']){const v=Math.round(+a[k]);if(v>0&&v<10000)o[k]=v}if(o.kcal&&o.kcal<1200)delete o.kcal;NU=Object.assign(NU,o);if(Array.isArray(a.meals)&&a.meals.length&&a.meals.length<=8)NU.meals=a.meals.map(m=>({name:String(m.name||'وجبة').slice(0,40),pct:Math.max(.05,+m.pct||.2),items:Array.isArray(m.items)&&m.items.length?m.items.slice(0,10).map(x=>String(x).slice(0,80)):null}));LS.s('nu',NU);regen=true}
+  else if(a.type==='reset_nutrition'){NU={};LS.s('nu',NU);regen=true}
+  else if(a.type==='day'){const ds=a.date?[a.date]:rng(a.from,a.to);for(const d of ds){if(!DR.test(d))continue;if(a.clear){delete SO[d];continue}const o=SO[d]||{};if(a.off!=null)o.off=!!a.off;if(a.on)o.on=true;if(T[a.code])o.code=a.code;if(Array.isArray(a.rm))o.rm=a.rm.filter(k=>X[k]);if(Array.isArray(a.add))o.add=(o.add||[]).concat(a.add.slice(0,10).map(mx));if(Array.isArray(a.ex))o.ex=a.ex.slice(0,14).map(mx);if(a.note)o.note=String(a.note).slice(0,100);SO[d]=o}LS.s('so',SO);regen=true}
+  else if(a.type==='move'){const cm=dayCode(a.from);if(cm&&DR.test(a.to)){SO[a.from]=Object.assign(SO[a.from]||{},{off:true});SO[a.to]=Object.assign(SO[a.to]||{},{on:true,code:cm,off:false});LS.s('so',SO);regen=true}}
+  else if(a.type==='pattern'&&Array.isArray(a.codes)){const f=LS.g('f'),n=f?f.days.length:0;if(a.codes.length===n&&a.codes.every(c=>T[c])){SPO[n]=a.codes;LS.s('spo',SPO);regen=true}}
+  else if(a.type==='slot_cfg'&&X[a.slot]){const o=OVS[a.slot]||{};if(+a.sets>0)o.sets=Math.min(8,+a.sets);if(a.reps)o.reps=String(a.reps).slice(0,12);if(a.drop!=null)o.drop=!!a.drop;OVS[a.slot]=o;LS.s('ovs',OVS);regen=true}
+  else if(a.type==='reset_schedule'){SO={};SPO={};OVS={};LS.s('so',SO);LS.s('spo',SPO);LS.s('ovs',OVS);regen=true}
+  else if(a.type==='regen')regen=true;
+  else if(a.type==='tab'&&TABS.some(t=>t[0]===a.value))tab=a.value;
+ }
+ if(regen){gen();const e=$('er').textContent;if(e){addM('a','ما قدرتش أبني الخطة: '+e);show('in');return}}
+ if(regen||tab)show(tab||'ai')}
+async function send(){
+ const inp=$('ai-in'),t=inp.value.trim();if((!t&&!IM.length)||ai.busy)return;
+ inp.value='';base='';try{speechSynthesis.cancel()}catch(e){}
+ const ims=IM.splice(0);const um=addM('u',t||'(صورة)');ims.forEach(i=>{const g=new Image();g.alt='';g.src=i.u;um.appendChild(g)});$('pv').innerHTML='';ai.h.push('المستخدم: '+t);
+ const sm=window.claude?await claude.use('sample'):null;
+ if(!sm){addM('a','المساعد مش متاح هنا. افتح الصفحة من موقع Claude.');return}
+ ai.busy=true;const w=addM('a','بفكر...');
+ try{
+  const st={today:iso(new Date()),form:LS.g('f'),plan:LP,swaps:OV,foodToday:(LS.g('food')||[]).filter(x=>x.d===iso(new Date())),nutrition:NU,schedule:{days:SO,pattern:SPO,slotCfg:OVS},upcoming:upcoming(),templates:TPL(),meals:mealsToday().map(m=>m.n)};
+  const r=await sm(SYS+'\n\nالحالة: '+JSON.stringify(st)+'\n\nالمحادثة:\n'+ai.h.slice(-10).join('\n')+'\n\nرد الآن بـ JSON فقط.',await opts(sm,ims));
+  const m=r.text.match(/\{[\s\S]*\}/);let o;
+  try{o=JSON.parse(m?m[0]:'')}catch(e){o={reply:r.text,actions:[]}}
+  const rp=String(o.reply||'تمام.');w.textContent=rp;ai.h.push('المدرب: '+rp);
+  run(Array.isArray(o.actions)?o.actions:[]);speak(rp);
+ }catch(e){w.textContent=e&&e.code==='not_granted'?'محتاج توافق على استخدام المساعد.':e&&e.code==='rate_limited'?'استنى شوية وجرب تاني.':'حصلت مشكلة. جرّب تاني.'}
+ ai.busy=false}
+let dc=null,rec=null,base='',vm=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR)$('mic').hidden=false;
+if(window.claude)claude.use('dictation').then(d=>{if(!d)return;dc=d;$('mic').hidden=false;
+ d.onPartial(e=>{$('ai-in').value=(base+' '+e.text).trim()});
+ d.onFinal(e=>{base=(base+' '+e.text).trim();$('ai-in').value=base});
+ d.onState(e=>{$('mic').classList.toggle('on',e.state==='listening');if(e.state==='idle'&&vm){vm=false;if($('ai-in').value.trim())send()}})}).catch(()=>{});
+$('mic').onclick=()=>{
+ if(dc){if($('mic').classList.contains('on')){dc.stop();return}base=$('ai-in').value.trim();vm=true;dc.start().catch(()=>{vm=false});return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang='ar-EG';rec.interimResults=true;
+ rec.onresult=e=>{$('ai-in').value=[...e.results].map(r=>r[0].transcript).join(' ')};
+ rec.onend=()=>{rec=null;$('mic').classList.remove('on');if($('ai-in').value.trim())send()};
+ rec.onerror=()=>{};
+ $('mic').classList.add('on');rec.start()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function foodHtml(){const td=iso(new Date()),F=(LS.g('food')||[]).filter(x=>x.d===td),lp=LP,s=k=>F.reduce((a,x)=>a+(x[k]||0),0);
+ let h='<h2>أكل النهارده</h2>';
+ if(!F.length)return h+'<p class="mu">ابعت صورة أكلك للمدرب في تبويب كلّم المدرب وهو يحلل ويسجّل.</p>';
+ F.forEach(x=>h+=`<div class="row"><span>${esc(x.n)}</span><b>${x.k} سعرة</b></div>`);
+ h+=`<div class="cd"><div class="st"><div><b>${s('k')}</b><span>سعرة${lp?' من '+lp.kcal:''}</span></div><div><b>${s('p')}</b><span>بروتين${lp?' من '+lp.protein:''}</span></div><div><b>${s('c')}</b><span>كارب${lp?' من '+lp.carb:''}</span></div></div></div>`;
+ return h}
+const DR=/^\d{4}-\d\d-\d\d$/;
+const mx=x=>({n:String(x.n||'').slice(0,60),sets:Math.min(8,+x.sets||3),reps:String(x.reps||'10').slice(0,12)});
+function rng(a,b){const out=[];if(!a||!b)return out;let d=pd(a);const e=pd(b);while(d<=e&&out.length<60){out.push(iso(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}return out}
+function exList(c,s,so,ph,wk){
+ let L=c[1].map(e=>{const o=OVS[e[0]]||{};return {k:e[0],n:pick(e[0],s),st:o.sets||e[1],r:o.reps||e[2],x:o.drop}}).filter(x=>!x.x&&!(so.rm||[]).includes(x.k));
+ if(so.ex)L=so.ex.map(x=>({n:x.n,st:x.sets,r:x.reps}));
+ (so.add||[]).forEach(x=>L.push({n:x.n,st:x.sets,r:x.reps}));
+ return (so.note?`<li><b>${esc(so.note)}</b></li>`:'')+L.map(x=>{let st=+x.st||3;if(ph===3)st=Math.max(2,st-1);else if(s.lvl==='b'&&wk<2)st=Math.min(2,st);return `<li>${esc(x.n)}: ${st} × ${esc(x.r)}</li>`}).join('')}
+function dayCode(ds){const f=LS.g('f');if(!f||!DR.test(ds))return null;const S=pd(f.st),n=f.days.length,k=Math.round((pd(ds)-S)/864e5);if(k<0)return null;const w0=0,q=SPO[n]||SP[n];let j=0;for(let i=0;i<=k-w0;i++){const d=new Date(S.getFullYear(),S.getMonth(),S.getDate()+w0+i);if(f.days.includes(d.getDay())){if(i===k-w0)return q[j%q.length];j++}}return null}
+function upcoming(){if(!LS.g('f'))return [];const out=[],t=new Date();for(let i=0;i<14;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ds=iso(d),so=SO[ds]||{};out.push({date:ds,day:d.toLocaleDateString('ar-EG',{weekday:'long'}),session:so.off?'off':(so.code||dayCode(ds)||(so.on?'A':'rest'))})}return out}
+const TPL=()=>Object.fromEntries(Object.entries(T).map(([k,v])=>[k,{name:v[0],slots:v[1].map(e=>e[0])}]));
+const MEALS0=[['الفطار',.25],['الغداء',.35],['سناك قبل أو بعد التمرين',.15],['العشاء',.25]];
+function mealsToday(){if(!LP)return [];const src=NU.meals&&NU.meals.length?NU.meals.map(x=>[x.name,x.pct]):MEALS0,sm=src.reduce((a,x)=>a+x[1],0)||1;return src.map(m=>({n:m[0],k:Math.round(LP.kcal*m[1]/sm),p:Math.round(LP.protein*m[1]/sm)}))}
+function dayEx(ds){const f=LS.g('f');if(!f)return null;const S=pd(f.st),E=pd(f.en),d=pd(ds);if(d<S||d>E)return {out:true};const k=Math.round((d-S)/864e5),wk=Math.floor(k/7),ph=wk%4,so=SO[ds]||{},trn=f.days.includes(d.getDay());
+ if(so.off||(!trn&&!so.on))return {rest:true,note:so.note};
+ let cd=so.code||dayCode(ds);if(!T[cd])cd='A';const c=T[cd];
+ let L=c[1].map(e=>{const o=OVS[e[0]]||{};return {k:e[0],n:pick(e[0],f),st:o.sets||e[1],r:o.reps||e[2],x:o.drop}}).filter(x=>!x.x&&!(so.rm||[]).includes(x.k));
+ if(so.ex)L=so.ex.map(x=>({n:x.n,st:x.sets,r:x.reps}));(so.add||[]).forEach(x=>L.push({n:x.n,st:x.sets,r:x.reps}));
+ L=L.map(x=>{let st=+x.st||3;if(ph===3)st=Math.max(2,st-1);else if(f.lvl==='b'&&wk<2)st=Math.min(2,st);return {n:x.n,st,r:String(x.r||'10')}});
+ return {code:cd,name:c[0],ex:L,ph,note:so.note,cardio:f.goal==='cut'}}
+function getWk(d){const td=iso(new Date()),sig=d.code+'|'+d.ex.map(x=>x.n+x.st).join('|');let w=LS.g('wk');if(!w||w.d!==td||w.sig!==sig){w={d:td,sig,ex:d.ex.map(x=>({n:x.n,r:x.r,note:'',sets:Array.from({length:x.st},()=>({kg:'',r:'',ok:false}))}))};LS.s('wk',w)}return w}
+function prev(n,j){const H=(LS.g('hist')||[]).filter(x=>x.d!==iso(new Date()));for(let q=H.length-1;q>=0;q--){const e=H[q].ex.find(x=>x.n===n);if(e){const s=e.sets[j];return s?`${s.kg||0}×${s.r||0}`:'-'}}return '-'}
+let RT={e:0,iv:null};
+function rest(sec){RT.e=Date.now()+sec*1000;clearInterval(RT.iv);const el=$('rt');el.hidden=false;const tick=()=>{const l=Math.max(0,Math.round((RT.e-Date.now())/1000));$('rtt').textContent='راحة '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(!l){clearInterval(RT.iv);$('rtt').textContent='يلا كمّل 💪';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}setTimeout(()=>{if(!RT.iv||RT.e<=Date.now())el.hidden=true},4000)}};tick();RT.iv=setInterval(tick,500)}
+$('rp').onclick=()=>rest(Math.max(0,Math.round((RT.e-Date.now())/1000))+30);
+$('rs').onclick=()=>{clearInterval(RT.iv);$('rt').hidden=true};
+function foodToday(){const td=iso(new Date()),F=(LS.g('food')||[]).map((x,ix)=>({...x,ix})).filter(x=>x.d===td),ms=mealsToday(),sk=F.reduce((a,x)=>a+(x.k||0),0),sp=F.reduce((a,x)=>a+(x.p||0),0);
+ const li=x=>`<div class="row"><span>${esc(x.n)}</span><span>${x.k||0} سعرة <button class="sm" data-fd="${x.ix}">✕</button></span></div>`;
+ let h=`<h2>أكل النهاردة</h2><div class="cd"><div class="st"><div><b>${sk}</b><span>سعرة من ${LP.kcal}</span></div><div><b>${sp}</b><span>بروتين من ${LP.protein}</span></div><div><b>${Math.max(0,LP.kcal-sk)}</b><span>سعرة متبقية</span></div></div></div>`;
+ ms.forEach((m,i)=>{h+=`<div class="cd"><h3>${esc(m.n)}</h3><p class="mu">الهدف حوالي ${m.k} سعرة و${m.p} جم بروتين</p>`+F.filter(x=>x.m===m.n).map(li).join('')+`<div class="fi"><input id="fn${i}" placeholder="أكلت إيه؟"><input id="fk${i}" type="number" inputmode="numeric" placeholder="سعرات"><button class="sm" id="fb${i}" data-fa="${i}">سجّل</button></div></div>`});
+ const ot=F.filter(x=>!ms.some(m=>m.n===x.m));if(ot.length)h+=`<div class="cd"><h3>أكل تاني</h3>${ot.map(li).join('')}</div>`;
+ return h+'<p class="mu">لو سيبت خانة السعرات فاضية هقدّرها لك تلقائيا.</p>'}
+async function est(t){const sm=window.claude?await claude.use('sample'):null;if(!sm)return null;try{const r=await sm('قدّر السعرات والماكروز لهذه الوجبة تقريبيا (أكل مصري، كميات معقولة لو مش مذكورة): '+t+'\nرد بـ JSON فقط: {"kcal":N,"p":N,"c":N,"f":N}',{cache:false,modelTier:'quick'});const m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m[0])}catch(e){return null}}
+async function addFood(i){const m=mealsToday()[i],t=$('fn'+i).value.trim();if(!m||!t)return;let k=Math.round(+$('fk'+i).value)||0,p=0,c=0,f=0;const b=$('fb'+i);b.disabled=true;b.textContent='بحسب...';
+ if(!k){const o=await est(t);if(o){k=Math.round(+o.kcal)||0;p=Math.round(+o.p)||0;c=Math.round(+o.c)||0;f=Math.round(+o.f)||0}}
+ const L=LS.g('food')||[];L.push({d:iso(new Date()),n:t.slice(0,60),k,p,c,f,m:m.n});LS.s('food',L.slice(-300));renderLog((LS.g('f')||{}).w);renderToday()}
+function renderToday(){
+ const el=$('td'),f=LS.g('f'),ds=iso(new Date());
+ if(!f||!LP){el.innerHTML='<div class="cd"><h3>ابدأ ببياناتك</h3><p class="mu">أدخل بياناتك واعمل خطتك، وبعدها تظهر هنا تمارين النهاردة وأكلك.</p><button class="go" data-go="in">بياناتي</button></div>';return}
+ const d=dayEx(ds);let w=null,h=`<div class="cd"><h3>${fd(new Date())}</h3>`;
+ if(d.out)h+=`<p>الخطة مش شغالة النهاردة (من ${esc(f.st)} إلى ${esc(f.en)}). عدّل التواريخ من بياناتي.</p>`;
+ else if(d.rest)h+=`<p><b>النهاردة راحة ✓</b></p><p class="mu">${f.goal==='cut'?'مشي 30-40 دقيقة مفيد.':'ارتاح واشرب مية كتير.'}</p>`+(d.note?`<p class="nt">${esc(d.note)}</p>`:'');
+ else{w=getWk(d);const tot=w.ex.reduce((a,e)=>a+e.sets.length,0),dn=w.ex.reduce((a,e)=>a+e.sets.filter(s=>s.ok).length,0);h+=`<p><b>النهاردة تمرين: ${esc(d.name)}</b> (${w.ex.length} تمارين)</p><p class="mu">${PH[d.ph]}، ${dn} من ${tot} مجموعة</p>`+(d.cardio?'<p class="mu">+ كارديو 20-30 دقيقة بعد التمرين</p>':'')+(d.note?`<p class="nt">${esc(d.note)}</p>`:'')}
+ h+='</div>';
+ if(w&&w.fin){const vol=Math.round(w.ex.reduce((a,e)=>a+e.sets.filter(s=>s.ok).reduce((b,s)=>b+(+s.kg||0)*(+s.r||0),0),0));h+=`<div class="cd"><h3>خلصت تمرين النهاردة ✓</h3><p>حجم التمرين حوالي ${vol} كجم.</p><button class="sm" data-reopen="1">رجوع للتمرين</button></div>`}
+ else if(w){w.ex.forEach((e,i)=>{h+=`<div class="cd"><h3>${esc(e.n)}</h3><p class="mu">الهدف: ${esc(e.r)} تكرار</p><div class="sr hd"><span>م</span><span>السابق</span><span>كجم</span><span>تكرار</span><span>✓</span></div>`;
+  e.sets.forEach((s,j)=>{h+=`<div class="sr${s.ok?' ok':''}"><span>${j+1}</span><span class="mu">${esc(prev(e.n,j))}</span><input inputmode="decimal" data-w="${i}.${j}.kg" value="${esc(s.kg)}" placeholder="0"><input inputmode="numeric" data-w="${i}.${j}.r" value="${esc(s.r)}" placeholder="${esc(e.r.split('-')[0])}"><button data-ck="${i}.${j}" aria-label="تم">✓</button></div>`});
+  h+=`<button class="sm" data-as="${i}">+ أضف مجموعة</button><details><summary>ملاحظة</summary><input data-n="${i}" value="${esc(e.note)}" placeholder="ملاحظة على التمرين"></details></div>`});
+  h+='<button class="go" data-fin="1">إنهاء التمرين</button>'}
+ el.innerHTML=coachCard()+h+foodList()}
+$('td').addEventListener('input',e=>{const t=e.target,a=t.dataset.w,n=t.dataset.n;const w=LS.g('wk');if(!w)return;if(a){const p=a.split('.');w.ex[p[0]].sets[p[1]][p[2]]=t.value}else if(n!=null&&n!==''){w.ex[n].note=t.value}else return;LS.s('wk',w)});
+$('td').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^fn\d+$/.test(e.target.id))addFood(+e.target.id.slice(2))});
+$('td').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.go){show(D.go);return}
+ if(D.lw!=null){const v=+$('cw').value;if(!(v>30&&v<300))return;const ds=iso(new Date()),L=(LS.g('log')||[]).filter(x=>x.d!==ds);L.push({d:ds,w:v});L.sort((x,y)=>x.d<y.d?-1:1);LS.s('log',L);renderLog(v);renderToday();return}
+ if(D.fa!=null){await addFood(+D.fa);return}
+ if(D.fd!=null){const L=LS.g('food')||[];L.splice(+D.fd,1);LS.s('food',L);renderLog((LS.g('f')||{}).w);renderToday();return}
+ const w=LS.g('wk');if(!w)return;
+ if(D.ck!=null){const p=D.ck.split('.'),s=w.ex[p[0]].sets[p[1]];s.ok=!s.ok;if(s.ok&&!s.r)s.r=String(parseInt(w.ex[p[0]].r)||'');LS.s('wk',w);renderToday();if(s.ok)rest(90);return}
+ if(D.as!=null){const ss=w.ex[D.as].sets,l=ss[ss.length-1]||{};ss.push({kg:l.kg||'',r:'',ok:false});LS.s('wk',w);renderToday();return}
+ if(D.fin){w.fin=true;LS.s('wk',w);const H=(LS.g('hist')||[]).filter(x=>x.d!==w.d);H.push({d:w.d,ex:w.ex.map(x=>({n:x.n,sets:x.sets.filter(s=>s.ok).map(s=>({kg:s.kg,r:s.r}))})).filter(x=>x.sets.length)});LS.s('hist',H.slice(-80));clearInterval(RT.iv);$('rt').hidden=true;renderToday();return}
+ if(D.reopen){w.fin=false;LS.s('wk',w);renderToday()}});
+function foodList(){
+ const td=iso(new Date());let ck=LS.g('fck');if(!ck||ck.d!==td){ck={d:td,done:{}};LS.s('fck',ck)}
+ const src=NU.meals&&NU.meals.length?NU.meals.map(x=>[x.name,x.pct,x.items]):MEALS0.map(x=>[x[0],x[1],null]),sm=src.reduce((a,x)=>a+x[1],0)||1;
+ let tot=0,dn=0,h='';
+ src.forEach((m,i)=>{const fr=m[1]/sm,p=LP.protein*fr,c=LP.carb*fr,f=LP.fat*fr;
+  const it=m[2]&&m[2].length?m[2]:[`${r5(p/.31)} جم صدر فراخ أو سمك أو تونة (أو ${Math.max(1,Math.round(p/6))} بيضة)`,`${r5(c/.28)} جم أرز أو مكرونة (أو ${r5(c/.17)} جم بطاطس)`,`${Math.max(1,Math.round(f/14))} معلقة كبيرة زيت زيتون أو مكسرات`,'خضار أو سلطة'];
+  let rows='';it.forEach((x,j)=>{const k=i+'.'+j,on=!!ck.done[k];tot++;if(on)dn++;rows+=`<label class="td${on?' on':''}"><input type="checkbox" data-fc="${k}"${on?' checked':''}><span>${esc(x)}</span></label>`});
+  h+=`<div class="cd"><h3>${esc(m[0])}، حوالي ${Math.round(LP.kcal*fr)} سعرة</h3>${rows}</div>`});
+ return `<h2>أكل النهاردة</h2><div class="cd"><b>${dn} من ${tot}</b> <span class="mu">من أكل اليوم</span></div>`+h+'<p class="mu">لو الكابتن عامل لك نظام غذائي معين، ابعته (صورة أو كلام) للمدرب في تبويب كلّم المدرب وهو يحوّله لقائمة.</p>'}
+$('td').addEventListener('change',e=>{const k=e.target.dataset.fc;if(!k)return;const ck=LS.g('fck');if(!ck)return;if(e.target.checked)ck.done[k]=1;else delete ck.done[k];LS.s('fck',ck);renderToday()});
+function bodyFig(o){const f=o.f,m=o.m,fem=o.fem,cx=60;
+ const sh=fem?19+m*5+f*3:23+m*8+f*3,ch=fem?17+m*3+f*7:19+m*6+f*7,wa=fem?12+f*13:14+f*13-m,hp=fem?19+f*11:17+f*10,nh=4.5+f*1.5+m*1.5,kw=6+f*3+m*1.5,aw=7+f*3+m*4,hr=11+f*1.2;
+ const P=a=>a.map(p=>p.join(',')).join(' ');
+ const tor=[[cx-nh,40],[cx-sh,48],[cx-ch,82],[cx-wa,115],[cx-hp,148],[cx+hp,148],[cx+wa,115],[cx+ch,82],[cx+sh,48],[cx+nh,40]];
+ const leg=sg=>[[cx+sg*hp,146],[cx+sg*1.5,146],[cx+sg*2.5,190],[cx+sg*3,226],[cx+sg*8.5,226],[cx+sg*(2.5+kw),190]];
+ let s='<svg viewBox="0 0 120 232" width="100%" style="max-width:150px" role="img" aria-label="مجسم تقريبي لشكل الجسم"><g fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="21" r="'+hr+'" stroke="none"/><polygon points="'+P(tor)+'"/><polygon points="'+P(leg(-1))+'"/><polygon points="'+P(leg(1))+'"/>'+[-1,1].map(sg=>'<line x1="'+(cx+sg*(sh-2))+'" y1="54" x2="'+(cx+sg*(sh+6))+'" y2="132" stroke-width="'+aw+'"/>').join('')+'</g>';
+ if(f<.35&&m>.45)s+='<g stroke="var(--bg)" stroke-width="1.2" opacity=".7" fill="none"><path d="M60 90V124M54 98H66M54 108H66M55 118H65"/></g>';
+ return s+'</svg>'}
+function bodyCard(s,endW,wks){
+ const fem=s.sex==='f',cl=v=>Math.max(0,Math.min(1,v)),bm=w=>w/Math.pow(s.h/100,2),fx=w=>cl((bm(w)-(fem?18:19))/15);
+ const m0={b:.2,m:.5,a:.8}[s.lvl],k=Math.min(1,wks/(s.goal==='bulk'?16:12)),g={bulk:.28,cut:.1,keep:.12}[s.goal]*k*(s.lvl==='a'?.6:1);
+ const f0=fx(s.w),m1=cl(m0+g),f1=cl(fx(endW)-(s.goal==='keep'?.06*k:0));
+ const fig=(o,c,t,w)=>`<div style="text-align:center;flex:1"><div style="color:${c}">${bodyFig(o)}</div><b>${t}</b><div class="mu">${w.toFixed(1)} كجم</div></div>`;
+ return `<h2>شكل جسمك تقريبا</h2><div class="cd"><div style="display:flex;gap:8px;align-items:flex-end">`+fig({f:f0,m:m0,fem},'var(--mu)','قبل (دلوقتي)',s.w)+fig({f:f1,m:m1,fem},'var(--ac)','بعد (آخر الخطة)',endW)+`</div><p class="mu">رسم تقريبي مبني على وزنك وطولك وهدفك ومستواك، لو التزمت بالتمرين والأكل والنوم. الشكل الحقيقي بيختلف حسب الجينات وتوزيع الدهون.</p></div>`}
+let IM=[];
+async function opts(sm,ims){const o={cache:false};if(ims.length){try{if((await sm.limits()).images)o.images=ims.map(i=>i.b);else addM('a','رفع الصور مش متاح في الصفحة دي.')}catch(e){}}return o}
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const g=new Image();g.onload=()=>{const k=Math.min(1,1280/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=Math.round(g.width*k);c.height=Math.round(g.height*k);c.getContext('2d').drawImage(g,0,0,c.width,c.height);c.toBlob(b=>res(b?{b,u:c.toDataURL('image/jpeg',.6)}:null),'image/jpeg',.85)};g.onerror=()=>res(null);g.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+$('cam').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{for(const f of [...e.target.files].slice(0,4-IM.length)){const x=await shrink(f);if(x){IM.push(x);const g=new Image();g.alt='';g.src=x.u;$('pv').appendChild(g)}}e.target.value=''};
+$('sd').onclick=send;$('ai-in').onkeydown=e=>{if(e.key==='Enter')send()};
+function coachCard(){
+ const f=LS.g('f');if(!f||!LP)return '';
+ const td=new Date(),ds=iso(td),S=pd(f.st),E=pd(f.en),T0=pd(ds);
+ if(T0<S||T0>E)return '';
+ const k=Math.round((T0-S)/864e5),tot=Math.round((E-S)/864e5)+1,wk=Math.floor(k/7);
+ const L=LS.g('log')||[],H=LS.g('hist')||[],items=[];let inp='';
+ const wkc=(LP.kcal-LP.maintenance)*7/7700,last=L[L.length-1];
+ if(!last){items.push('سجّل وزنك أول مرة عشان أتابع تقدمك.');inp=1}
+ else{
+  const since=Math.round((T0-pd(last.d))/864e5),first=L[0],span=Math.round((pd(last.d)-pd(first.d))/864e5);
+  let t='آخر وزن '+last.w+' كجم'+(since>0?' (من '+since+' يوم)':' (النهاردة)');
+  if(span>=14){const rate=(last.w-first.w)/span*7;t+='، معدل التغير '+rate.toFixed(2)+' كجم في الأسبوع والمتوقع '+wkc.toFixed(2)+'.';
+   if(f.goal==='cut'){if(rate<-1)t+=' النزول أسرع من اللازم، كُل كويس وكلّم المدرب.';else if(rate>wkc*.5)t+=' أبطأ من المتوقع، راجع الأكل والنوم وكمّل أسبوع قبل أي تعديل.';else t+=' ماشي كويس 👌'}}
+  else t+='.';
+  if(since>=7){t+=' عدّى أسبوع، زن نفسك الصبح قبل الأكل.';inp=1}
+  items.push(t)}
+ let pl=0,dn=0,missed=null;const hd=new Set(H.map(x=>x.d));
+ for(let j=wk*7;j<=Math.min(wk*7+6,tot-1);j++){const dd=iso(new Date(S.getFullYear(),S.getMonth(),S.getDate()+j)),x=dayEx(dd);if(x&&!x.rest&&!x.out){pl++;if(hd.has(dd))dn++;else if(j<k)missed=x.name}}
+ if(pl){let t='تمارين الأسبوع ده: خلصت '+dn+' من '+pl+'.';if(missed)t+=' فاتك تمرين '+missed+'، كمّل على خطتك من غير ما تعوّض بحمل زيادة.';items.push(t)}
+ const ck=LS.g('fck'),dn2=ck&&ck.d===ds?Object.keys(ck.done).length:0,ft=(NU.meals&&NU.meals.length?NU.meals.map(x=>x.items&&x.items.length||4):[4,4,4,4]).reduce((a,b)=>a+b,0);
+ items.push('أكل النهاردة: علّمت '+dn2+' من '+ft+' بند.');
+ const tm=dayEx(iso(new Date(td.getFullYear(),td.getMonth(),td.getDate()+1)));
+ if(tm&&!tm.out)items.push(tm.rest?'بكرة راحة.':'بكرة تمرين: '+tm.name+'.');
+ return '<div class="cd"><h3>متابعتك: يوم '+(k+1)+' من '+tot+'</h3><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(inp?'<div class="fi"><input id="cw" type="number" step="0.1" inputmode="decimal" placeholder="وزنك النهاردة (كجم)"><button class="sm" data-lw="1">سجّل</button></div>':'')+'</div>'}
+const BK=['f','ov','lp','so','spo','ovs','nu','log','food','wk','hist','fck'];
+$('bx').onclick=()=>{const o={};BK.forEach(k=>{const v=LS.g(k);if(v!=null)o[k]=v});const t=JSON.stringify(o);$('bk').value=t;$('bk').select();try{navigator.clipboard.writeText(t)}catch(e){}$('bm').textContent='الكود جاهز، انسخه واحفظه.'};
+$('bi').onclick=()=>{let o;try{o=JSON.parse($('bk').value)}catch(e){o=null}if(!o||typeof o!=='object'||!o.f){$('bm').textContent='الكود مش سليم.';return}BK.forEach(k=>{if(o[k]!=null)LS.s(k,o[k])});$('bm').textContent='تم الاسترجاع، بحمّل الصفحة...';setTimeout(()=>location.reload(),600)};
+$('gb').onclick=gen;if(SEEDED||MIG)gen();renderLog(sv&&sv.w);show(sv?'td':'in');
+</script>
+</body>
